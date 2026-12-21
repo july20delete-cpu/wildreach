@@ -59,6 +59,13 @@ jobs:
       - name: Install cargo-apk
         run: cargo install cargo-apk --locked
 
+      - name: Generate release keystore for APK signing
+        run: |
+          keytool -genkeypair -v -keystore wildreach.keystore \
+            -alias wildreach -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass wildreach_release_key -keypass wildreach_release_key \
+            -dname "CN=Wildreach,O=Wildreach,C=US"
+
       - name: Build Wildreach Android APK (arm64-v8a)
         run: cargo apk build --release
 

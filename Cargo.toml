@@ -41,6 +41,10 @@ config_changes = "orientation|keyboardHidden|screenSize|screenLayout|smallestScr
 launch_mode = "singleTask"
 orientation = "sensorLandscape"
 
+[package.metadata.android.signing.release]
+path = "wildreach.keystore"
+keystore_password = "wildreach_release_key"
+
 [profile.dev]
 opt-level = 1
 
