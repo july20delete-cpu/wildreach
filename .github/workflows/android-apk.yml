@@ -67,7 +67,7 @@ jobs:
             -dname "CN=Wildreach,O=Wildreach,C=US"
 
       - name: Build Wildreach Android APK (arm64-v8a)
-        run: cargo apk build --release
+        run: cargo apk build --release --lib
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
